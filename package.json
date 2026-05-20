@@ -1,0 +1,27 @@
+{
+  "name": "playwright-bdd-ts",
+  "version": "0.1.0",
+  "description": "Playwright + TypeScript + Cucumber-JS end-to-end framework with POM, multi-browser, and parallel execution.",
+  "private": true,
+  "scripts": {
+    "test": "cucumber-js",
+    "test:parallel": "cucumber-js --parallel 4",
+    "test:chromium": "BROWSER=chromium cucumber-js",
+    "test:firefox": "BROWSER=firefox cucumber-js",
+    "test:webkit": "BROWSER=webkit cucumber-js",
+    "test:headed": "HEADED=1 cucumber-js",
+    "report": "node scripts/report.js",
+    "postinstall": "playwright install --with-deps chromium firefox webkit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.1",
+    "@types/node": "^22.5.0",
+    "playwright": "^1.49.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "license": "MIT"
+}
