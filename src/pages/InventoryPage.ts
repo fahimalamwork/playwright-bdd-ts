@@ -2,19 +2,19 @@ import { Page, Locator } from 'playwright';
 import { BasePage } from './BasePage';
 
 export class InventoryPage extends BasePage {
-  private readonly title: Locator;
+  private readonly heading: Locator;
   private readonly cartLink: Locator;
   private readonly cartBadge: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.title = page.locator('.title');
+    this.heading = page.locator('.title');
     this.cartLink = page.locator('.shopping_cart_link');
     this.cartBadge = page.locator('.shopping_cart_badge');
   }
 
   async isLoaded(): Promise<boolean> {
-    return (await this.title.textContent()) === 'Products';
+    return (await this.heading.textContent()) === 'Products';
   }
 
   async addItemToCart(itemName: string): Promise<void> {
